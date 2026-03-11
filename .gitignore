@@ -1,0 +1,8 @@
+/.env
+/.python-version
+/address_engine
+/compare.txt
+/outputs.txt
+/test.py
+/venv
+/__pycache__
