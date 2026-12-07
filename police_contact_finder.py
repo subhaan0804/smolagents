@@ -258,7 +258,7 @@ def build_agent(max_steps: int, output_format: str, local_model: str = "") -> To
         model = OpenAIModel(
             model_id="gpt-oss:120b-cloud",
             api_base="http://localhost:11434/v1",
-            api_key=os.getenv("CLOUD_API_KEY"),
+            api_key=os.getenv("CLOUD_API_KEY", "ollama"),
         )
 
     # ToolCallingAgent: pure tool-dispatch, NO Python code execution sandbox.

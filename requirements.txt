@@ -1,0 +1,8 @@
+smolagents[openai]
+ddgs
+langchain-community
+langchain-text-splitters
+rank_bm25
+python-dotenv
+requests
+rich

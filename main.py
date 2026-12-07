@@ -6,7 +6,10 @@ from langchain_community.retrievers import BM25Retriever
 
 
 import datetime, dotenv, os
-from address_engine.address_splitter import split_address
+try:  # optional local module, not part of this repo
+    from address_engine.address_splitter import split_address
+except ImportError:
+    split_address = None
 
 from rich.console import Console
 from rich.markdown import Markdown
@@ -388,16 +391,20 @@ support_retriever = SupportKnowledgeRetriever(docs_processed)
 # web search tools
 duckduckgo_tool = DuckDuckGoSearchTool()
 duckduckgo_tool.name = "duckduckgo_search"
-google_tool = GoogleSearchTool()
-google_tool.name = "google_search"
+tools_list = [get_current_time, VisitWebpageTool(), ActivityRecommenderTool(), support_retriever, estimate_budget, generate_packing_list, FinalAnswerTool(), duckduckgo_tool]
 
-tools_list = [get_current_time, split_address, VisitWebpageTool(), ActivityRecommenderTool(), estimate_budget, generate_packing_list, FinalAnswerTool(), duckduckgo_tool, google_tool]
+if os.getenv("SERPAPI_API_KEY"):  # GoogleSearchTool fails at startup without it
+    google_tool = GoogleSearchTool()
+    google_tool.name = "google_search"
+    tools_list.append(google_tool)
+if split_address is not None:
+    tools_list.append(split_address)
 
 # Model
 model = OpenAIModel(
     model_id="gpt-oss:120b-cloud",
     api_base="http://localhost:11434/v1",
-    api_key=os.getenv("CLOUD_API_KEY"),
+    api_key=os.getenv("CLOUD_API_KEY", "ollama"),
 )
 
 # Agent Initialization
